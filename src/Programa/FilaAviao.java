@@ -18,6 +18,22 @@ public class FilaAviao {
 	
 	}
 
+	public String mostrarFila() {
+		if (filaVazia()) {
+			return " Fila vazia \n";
+		}
+		
+		NodeAviao atual = inicio;
+		String resultado = "";
+		
+		while (atual != null) {
+			resultado = resultado + " " + atual.getAviao().toString() +"\n";
+
+			atual = atual.getProx();
+		}
+		return resultado;
+	}
+	
 	public boolean inserirFila(Aviao aviao) {
 
 		if (filaVazia()) {

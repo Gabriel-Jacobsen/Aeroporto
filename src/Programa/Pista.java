@@ -12,8 +12,15 @@ public class Pista {
 	
 	public void tick() {
 		filaPouso.tick();
+		filaDecolagem.tick();
 	}
 
+	public String mostrarListas() {
+		String resultado;
+		resultado = "Fila Pouso{ \n"+filaPouso.mostrarFila()+"}\n";
+		resultado = resultado + "Fila Decolagem{\n"+filaDecolagem.mostrarFila()+"}\n";	
+		return resultado;
+	}
 	// POUSO
 
 	public boolean adicionarPouso(Aviao aviao) {

@@ -7,14 +7,18 @@ public class Aviao {
 	private int id;
 
 	private String marca;
+	
+	private String operacao;
 
 	private int combustivel;
+	private int tempoEspera;
 
 	private int passageiros;
 
 	public Aviao(int id) {
 		this.id = id;
-
+		tempoEspera = 0;
+		operacao = "";
 	}
 
 	public int getId() {
@@ -45,8 +49,21 @@ public class Aviao {
 		this.passageiros = passageiros;
 	}
 	
+	public int getTempoEspera(){
+		return tempoEspera;
+	}
+	
+	public String getOperacao() {
+		return operacao;
+	}
+	
+	public void setOperacao(String s) {
+		this.operacao = s;
+	}
+	
 	public void tick() {
 		combustivel -= 1;
+		tempoEspera += 1;
 	}
 
 	@Override
